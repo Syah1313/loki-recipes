@@ -1,0 +1,241 @@
+1️⃣ Cek status perubahan
+git status
+
+
+Hasilnya akan menunjukkan:
+
+File baru → untracked
+
+File diubah → modified
+
+Contoh:
+
+modified:   index.html
+new file:   style.css
+
+2️⃣ Tambahkan file yang ingin disimpan (staging)
+
+Ada dua cara:
+
+a) Tambah semua sekaligus
+git add .
+
+b) Tambah file tertentu saja
+git add index.html style.css
+
+
+. = semua perubahan yang ada di folder
+
+3️⃣ Commit perubahan (beri pesan)
+git commit -m "Deskripsi perubahan"
+
+
+Contoh:
+
+git commit -m "Menambahkan halaman resep baru dan styling"
+
+
+💡 Tips: pesan commit singkat tapi jelas, misal:
+
+Fix navbar bug
+
+Add login feature
+
+Update CSS styling
+
+4️⃣ Push ke GitHub
+git push origin main
+
+
+Catatan:
+
+main = nama branch utama (kalau masih master, ganti main → master)
+
+Ini akan upload perubahan lokal ke repo GitHub
+
+5️⃣ Cek di GitHub
+
+Buka repo di browser
+
+Perubahan seharusnya muncul
+
+File baru / file diubah akan terlihat
+
+🔁 Workflow singkat recap
+git status
+git add .          # atau git add <file>
+git commit -m "Pesan perubahan"
+git push origin main
+
+
+Ini urutan standar setiap kali kamu ingin menyimpan perubahan ke GitHub.
+
+origin
+
+Biasanya repo milik kamu sendiri
+
+Remote default waktu kamu git clone
+
+Tempat kamu push dan pull sehari-hari
+
+Contoh:
+
+origin -> https://github.com/kamu/project.git
+
+🔵 upstream
+
+Biasanya repo sumber/asli (punya maintainer / orang lain)
+
+Umum dipakai kalau kamu fork repo orang
+
+Tempat kamu narik update terbaru dari repo utama
+
+Contoh:
+
+upstream -> https://github.com/owner-asli/project.git
+
+🔁 Contoh skenario nyata (fork workflow)
+
+Kamu fork repo owner-asli/project
+
+Repo hasil fork = origin
+
+Repo aslinya = upstream
+
+git clone https://github.com/kamu/project.git
+cd project
+git remote add upstream https://github.com/owner-asli/project.git
+
+🔄 Alur kerja umum
+
+Ambil update terbaru dari repo asli:
+
+git fetch upstream
+git merge upstream/main
+
+
+Push perubahan kamu:
+
+git push origin main
+
+🧠 Ringkasnya
+Remote	Biasanya ke mana	Buat apa
+origin	Repo kamu	Push & pull harian
+upstream	Repo asli	Ambil update terbaru
+
+✅ Kapan PERLU pakai upstream
+1️⃣ Kamu fork repo orang lain
+
+Ini kasus paling umum.
+
+Tujuan: biar repo kamu tetap ngikutin update terbaru dari repo asli.
+
+Contoh:
+
+Fork repo open-source
+
+Kamu bikin fitur / bugfix
+
+Repo asli terus berkembang
+
+➡️ Perlu upstream supaya:
+
+Bisa git fetch upstream
+
+Nggak ketinggalan update
+
+PR kamu nggak konflik parah
+
+2️⃣ Kamu mau kontribusi (Pull Request)
+
+Kalau kamu mau PR ke repo orang:
+
+origin → tempat kamu kerja
+
+upstream → target PR
+
+Tanpa upstream, kamu bakal:
+
+Susah rebase ke versi terbaru
+
+PR rawan conflict / ditolak
+
+3️⃣ Repo asli aktif dikembangkan
+
+Misalnya:
+
+Banyak maintainer
+
+Update tiap minggu/hari
+
+Banyak commit masuk
+
+➡️ upstream penting buat:
+
+git fetch upstream
+git rebase upstream/main
+
+
+Biar commit kamu rapi & up to date.
+
+4️⃣ Kamu kerja lama di fork
+
+Kalau kamu:
+
+Ngerjain fitur berminggu-minggu
+
+Repo asli udah jalan jauh
+
+Tanpa upstream:
+
+Fork kamu bakal “ketinggalan zaman”
+
+Merge bisa ribet
+
+❌ Kapan TIDAK PERLU upstream
+🚫 Repo punya kamu sendiri
+
+Bukan fork
+
+Kamu satu-satunya owner
+
+➡️ Nggak perlu upstream
+origin sudah cukup.
+
+🚫 Repo fork tapi sekali pakai
+
+Misalnya:
+
+Cuma baca kode
+
+Coba build lokal
+
+Nggak niat PR
+
+➡️ Upstream opsional.
+
+🚫 Repo asli sudah mati
+
+Nggak ada update
+
+Archive / abandoned
+
+➡️ Upstream hampir nggak ada gunanya.
+
+🧠 Rule of thumb (ingat ini)
+
+Kalau repo itu bukan “punya kamu sepenuhnya” → pakai upstream
+
+🔍 Cek remote kamu sekarang
+git remote -v
+
+
+Kalau mau, bilang:
+
+kamu lagi pakai fork apa
+
+atau kerja solo / tim
+
+atau bingung merge vs rebase
+
+aku bisa saranin workflow paling pas buat kasusmu

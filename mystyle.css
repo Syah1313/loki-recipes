@@ -1,0 +1,13 @@
+html,
+body {
+}
+
+p a {
+  outline: 2px solid red;
+}
+
+ul li {
+  outline: 2px solid blue;
+  padding: 0;
+  display: inline-flex;
+}
