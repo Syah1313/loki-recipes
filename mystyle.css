@@ -3,10 +3,14 @@ body {
 }
 
 p a {
+  position: relative;
+  width: 100%;
+  text-align: center;
   outline: 2px solid red;
 }
 
 ul li {
+  text-align: center;
   outline: 2px solid blue;
   padding: 0;
   display: inline-flex;
